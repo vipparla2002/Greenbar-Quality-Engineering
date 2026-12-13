@@ -15,7 +15,7 @@ function byId(id) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Contact address. It is not on the page: visitors see it once they prepare a request.
+// Contact address. It is not in the page source: visitors see it when they ask for it or prepare a request.
 // Kept split so scrapers reading page source for addresses do not pick it up.
 const CONTACT = ['vipparla2002', 'gmail.com'].join('@');
 
@@ -50,6 +50,37 @@ document.querySelectorAll('[data-service]').forEach((el) => {
     );
     if (box) box.checked = true;
   });
+});
+
+// "Prefer email?": reveal the address on request, with a mailto link and a copy button.
+const showEmailBtn = byId('showEmail');
+const directEmail = byId('directEmail');
+const copyStatus = byId('copyStatus');
+showEmailBtn.addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = 'mailto:' + CONTACT;
+  link.textContent = CONTACT;
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'btn ghost small';
+  copy.textContent = 'Copy';
+  copy.setAttribute('aria-label', 'Copy email address');
+  copy.addEventListener('click', () => {
+    const done = (/** @type {string} */ msg) => { copyStatus.textContent = msg; };
+    if (!navigator.clipboard) {
+      done('Copy is not available here. Select the address to copy it.');
+      return;
+    }
+    navigator.clipboard.writeText(CONTACT).then(
+      () => done('Copied.'),
+      () => done('Could not copy. Select the address to copy it.'),
+    );
+  });
+  directEmail.replaceChildren(link, ' ', copy);
+  directEmail.hidden = false;
+  showEmailBtn.setAttribute('aria-expanded', 'true');
+  showEmailBtn.hidden = true;
+  link.focus();
 });
 
 // Contact brief
