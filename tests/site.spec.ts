@@ -230,21 +230,21 @@ test.describe('contact brief', () => {
 
   test('rejects a missing name and invalid email', async ({ page }) => {
     await page.goto('/#contact');
-    await page.getByLabel('Work email').fill('not-an-email');
+    await page.getByLabel('Email', { exact: true }).fill('not-an-email');
     await page.getByRole('button', { name: 'Email my request' }).click();
 
     const status = page.getByRole('status');
-    await expect(status).toHaveText('Add your name and a valid work email so I can reply.');
+    await expect(status).toHaveText('Add your name and a valid email so I can reply.');
     await expect(page.getByLabel('Name')).toBeFocused();
     await expect(page.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.getByLabel('Work email')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel('Email', { exact: true })).toHaveAttribute('aria-invalid', 'true');
   });
 
   test('opens the email app with the request written out', async ({ page }) => {
     await page.goto('/#contact');
     await page.getByLabel('Name').fill('Ada Lovelace');
     await page.getByLabel('Company').fill('Analytical Engines');
-    await page.getByLabel('Work email').fill('ada@example.com');
+    await page.getByLabel('Email', { exact: true }).fill('ada@example.com');
     await page.getByRole('checkbox', { name: 'API testing' }).check();
     await page.getByRole('checkbox', { name: 'Performance' }).check();
     await page.getByLabel('Timeline').selectOption('Next quarter');
@@ -257,7 +257,7 @@ test.describe('contact brief', () => {
     await expect(status).toContainText('Services: API testing, Performance');
     await expect(status).toContainText('Timeline: Next quarter');
     await expect(status).toContainText('Details: Flaky checkout suite');
-    await expect(page.getByLabel('Work email')).not.toHaveAttribute('aria-invalid', /.*/);
+    await expect(page.getByLabel('Email', { exact: true })).not.toHaveAttribute('aria-invalid', /.*/);
 
     // The same prefilled email is offered as a link, and the page itself stays put.
     const href = await status.getByRole('link', { name: 'vipparla2002@gmail.com' }).getAttribute('href');
@@ -267,6 +267,30 @@ test.describe('contact brief', () => {
     expect(url.searchParams.get('subject')).toBe('Project request from Ada Lovelace (Analytical Engines)');
     expect(url.searchParams.get('body')).toContain('Details: Flaky checkout suite');
     await expect(page).toHaveURL(/#contact$/);
+  });
+
+  test('"Other" shows an optional description that is added to the request', async ({ page }) => {
+    await page.goto('/#contact');
+    const describe = page.getByLabel('Describe other (optional)');
+    await expect(describe).toBeHidden();
+
+    await page.getByRole('checkbox', { name: 'Other', exact: true }).check();
+    await expect(describe).toBeVisible();
+    await expect(describe).not.toHaveAttribute('required');
+    await page.getByLabel('Name').fill('Ada Lovelace');
+    await page.getByLabel('Email', { exact: true }).fill('ada@example.com');
+    await page.getByRole('checkbox', { name: 'API testing' }).check();
+    await describe.fill('Mobile app testing');
+    await page.getByRole('button', { name: 'Email my request' }).click();
+    await expect(page.getByRole('status')).toContainText('Services: API testing, Other: Mobile app testing');
+
+    // Left empty, the request still goes through and just says "Other".
+    await describe.fill('');
+    await page.getByRole('button', { name: 'Email my request' }).click();
+    await expect(page.getByRole('status')).toContainText('Services: API testing, Other\n');
+
+    await page.getByRole('checkbox', { name: 'Other', exact: true }).uncheck();
+    await expect(describe).toBeHidden();
   });
 
   test('keeps the contact address off the page until a request is prepared', async ({ page }) => {
@@ -284,7 +308,7 @@ test.describe('contact brief', () => {
     await page.goto('/#contact');
     await page.locator('#brief').evaluate((f: HTMLFormElement) => { f.dataset.endpoint = 'https://formspree.io/f/test'; });
     await page.getByLabel('Name').fill('Ada Lovelace');
-    await page.getByLabel('Work email').fill('ada@example.com');
+    await page.getByLabel('Email', { exact: true }).fill('ada@example.com');
     await page.getByRole('checkbox', { name: 'QA audit' }).check();
     await page.getByRole('button', { name: 'Email my request' }).click();
 
@@ -298,7 +322,7 @@ test.describe('contact brief', () => {
     await page.goto('/#contact');
     await page.locator('#brief').evaluate((f: HTMLFormElement) => { f.dataset.endpoint = 'https://formspree.io/f/test'; });
     await page.getByLabel('Name').fill('Ada Lovelace');
-    await page.getByLabel('Work email').fill('ada@example.com');
+    await page.getByLabel('Email', { exact: true }).fill('ada@example.com');
     await page.getByRole('button', { name: 'Email my request' }).click();
 
     const status = page.getByRole('status');

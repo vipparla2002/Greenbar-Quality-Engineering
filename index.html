@@ -321,6 +321,8 @@ legend { font-size: 0.86rem; font-weight: 500; margin-bottom: 0.4rem; }
 .checks label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 400; padding: 0.35rem 0.65rem; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; }
 .checks input { width: auto; accent-color: var(--pass); }
 .checks label:has(input:checked) { border-color: var(--pass); background: var(--pass-soft); }
+/* The "Other" description shows only while "Other" is ticked; CSS keeps it right after form.reset() too. */
+form.brief:not(:has(#svc-other:checked)) .other-detail { display: none; }
 .result { font: 0.85rem/1.6 var(--mono); padding: 0.9rem 1rem; border-radius: 6px; background: var(--pass-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
 .result.err { background: color-mix(in srgb, var(--fail) 14%, var(--surface)); color: var(--ink); }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
@@ -684,7 +686,7 @@ section.privacy { padding-block: 3rem; }
           <label for="name">Name<input id="name" name="name" type="text" autocomplete="name" required></label>
           <label for="company">Company<input id="company" name="company" type="text" autocomplete="organization"></label>
         </div>
-        <label for="workEmail">Work email<input id="workEmail" name="email" type="email" autocomplete="email" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
         <fieldset>
           <legend>What do you need?</legend>
           <div class="checks">
@@ -697,7 +699,9 @@ section.privacy { padding-block: 3rem; }
             <label><input type="checkbox" id="svc-flaky" name="svc" value="Flaky test fix-up">Flaky test fix-up</label>
             <label><input type="checkbox" id="svc-fw" name="svc" value="Framework build">Framework build</label>
             <label><input type="checkbox" id="svc-embed" name="svc" value="Embedded SDET">Embedded SDET</label>
+            <label><input type="checkbox" id="svc-other" name="svc" value="Other">Other</label>
           </div>
+          <label class="other-detail" for="svcOther">Describe other (optional)<input id="svcOther" name="svcOther" type="text" maxlength="200" placeholder="For example, mobile app or accessibility testing"></label>
         </fieldset>
         <label for="timeline">Timeline
           <select id="timeline" name="timeline">
