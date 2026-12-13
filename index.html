@@ -269,6 +269,14 @@ section.block { padding-block: 4.5rem; border-top: 1px solid var(--rule); }
 .selftest h3 { font-size: 1.2rem; font-weight: 700; }
 .selftest p { color: var(--muted); font-size: 0.95rem; }
 .selftest-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* Public demo frameworks, under the selftest block */
+.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.demo { display: grid; gap: 0.45rem; align-content: start; padding: 1.3rem 1.4rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.demo .ctx { font: 600 0.78rem var(--mono); color: var(--pass); }
+.demo h3 { font-size: 1.2rem; font-weight: 700; }
+.demo p { color: var(--muted); font-size: 0.92rem; }
+.demo .btn { justify-self: start; margin-top: 0.35rem; }
+@media (max-width: 720px) { .demos { grid-template-columns: 1fr; } }
 
 /* Entry offer above the plans */
 .starter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; padding: 1.4rem 1.6rem; margin-bottom: 1.25rem; border: 1px dashed var(--pass); border-radius: 10px; background: var(--pass-soft); }
@@ -546,7 +554,19 @@ section.privacy { padding-block: 3rem; }
         <div class="selftest-links">
           <a class="btn primary" href="https://github.com/vipparla2002/sdet-services">See the tests and CI</a>
           <a class="btn ghost" href="sample-audit.html">See a sample audit report</a>
+        </div>
+      </div>
+      <div class="demos">
+        <div class="demo">
+          <span class="ctx">UI demo · Python + Playwright</span>
+          <h3>22 tests × 3 browsers</h3>
+          <p>Playwright and pytest on saucedemo.com: page objects, data-driven logins and checkout checks, and a known app defect pinned as a strict xfail. Every failure keeps a screenshot and a trace.</p>
           <a class="btn ghost" href="https://github.com/vipparla2002/SauceDemo-Pytest-Playwright-UI">UI demo (Python + Playwright)</a>
+        </div>
+        <div class="demo">
+          <span class="ctx">API demo · Python + Playwright</span>
+          <h3>54 tests, 10 API quirks documented</h3>
+          <p>Playwright and pytest on the FakeStore API: JSON Schema contracts, parametrized cases, and 10 places where the API departs from REST conventions, each recorded as a strict xfail.</p>
           <a class="btn ghost" href="https://github.com/vipparla2002/FakeStore-API-playwright">API demo (Python + Playwright)</a>
         </div>
       </div>

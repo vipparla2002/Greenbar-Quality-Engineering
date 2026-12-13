@@ -151,6 +151,14 @@ test.describe('work, offer and FAQ', () => {
       .toHaveAttribute('href', 'https://github.com/vipparla2002/sdet-services');
   });
 
+  test('demo cards say what each demo contains', async ({ page }) => {
+    await page.goto('/#work');
+    const cards = page.locator('#work .demo');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0).getByRole('heading', { level: 3 })).toHaveText('22 tests × 3 browsers');
+    await expect(cards.nth(1).getByRole('heading', { level: 3 })).toHaveText('54 tests, 10 API quirks documented');
+  });
+
   test('links to the public UI and API demo frameworks', async ({ page }) => {
     await page.goto('/#work');
     await expect(page.getByRole('link', { name: 'UI demo (Python + Playwright)' }))
