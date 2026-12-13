@@ -60,7 +60,9 @@ const nameInput = byId('name');
 /** @type {HTMLInputElement} */
 const companyInput = byId('company');
 /** @type {HTMLInputElement} */
-const emailInput = byId('workEmail');
+const emailInput = byId('email');
+/** @type {HTMLInputElement} */
+const otherInput = byId('svcOther');
 /** @type {HTMLSelectElement} */
 const timelineInput = byId('timeline');
 /** @type {HTMLTextAreaElement} */
@@ -103,7 +105,7 @@ form.addEventListener('submit', (e) => {
 
   if (nameBad || emailBad) {
     out.className = 'result err';
-    out.textContent = 'Add your name and a valid work email so I can reply.';
+    out.textContent = 'Add your name and a valid email so I can reply.';
     (nameBad ? nameInput : emailInput).focus();
     return;
   }
@@ -112,6 +114,10 @@ form.addEventListener('submit', (e) => {
     form.querySelectorAll('input[name="svc"]:checked'),
     (c) => /** @type {HTMLInputElement} */ (c).value,
   );
+  // "Other" carries its optional description, e.g. "Other: mobile app testing".
+  const otherText = otherInput.value.trim();
+  const otherAt = services.indexOf('Other');
+  if (otherAt !== -1 && otherText) services[otherAt] = 'Other: ' + otherText;
   const company = companyInput.value.trim();
   const summary =
     'From: ' + name + (company ? ' (' + company + ')' : '') + ' <' + email + '>\n' +
