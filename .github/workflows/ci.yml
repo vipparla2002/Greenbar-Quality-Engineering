@@ -4,9 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    # Weekly, so broken links or a toolchain change show up even when nothing is pushed.
-    - cron: "23 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -91,8 +88,7 @@ jobs:
           path: _site
 
   deploy:
-    # Scheduled runs only re-check the site; they never redeploy it.
-    if: github.event_name != 'pull_request' && github.event_name != 'schedule' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     permissions:
