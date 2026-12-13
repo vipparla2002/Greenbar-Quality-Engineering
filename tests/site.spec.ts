@@ -133,10 +133,12 @@ test.describe('work, offer and FAQ', () => {
       .toHaveAttribute('href', 'https://github.com/vipparla2002/sdet-services');
   });
 
-  test('links to the public Python demo framework', async ({ page }) => {
+  test('links to the public UI and API demo frameworks', async ({ page }) => {
     await page.goto('/#work');
-    await expect(page.getByRole('link', { name: 'Open a demo framework (Python)' }))
+    await expect(page.getByRole('link', { name: 'UI demo (Python + Playwright)' }))
       .toHaveAttribute('href', 'https://github.com/vipparla2002/SauceDemo-Pytest-Playwright-UI');
+    await expect(page.getByRole('link', { name: 'API demo (Python + Playwright)' }))
+      .toHaveAttribute('href', 'https://github.com/vipparla2002/FakeStore-API-playwright');
   });
 
   test('entry offer pre-selects the fix-up in the form', async ({ page }) => {
