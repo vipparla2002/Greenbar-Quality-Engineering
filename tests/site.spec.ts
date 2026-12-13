@@ -20,7 +20,7 @@ test.describe('page shell', () => {
     await expect(page).toHaveTitle(/^Greenbar Quality Engineering/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('green bar');
     const facts = page.locator('.hero').getByRole('definition');
-    await expect(facts).toHaveText(['in test automation', 'working fully remote', '.NET and TypeScript']);
+    await expect(facts).toHaveText(['in test automation', 'C#, Python, TypeScript/JS']);
     await page.getByRole('button', { name: /Re-run/ }).click();
     await expect(page.locator('#term')).toHaveClass(/running/);
     expect(errors).toEqual([]);
@@ -125,6 +125,23 @@ test.describe('work, offer and FAQ', () => {
         await expect(card.getByRole('term').filter({ hasText: term })).toBeVisible();
       }
     }
+  });
+
+  test('about section describes the role and time zone, linked from the nav', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/#about$/);
+    const about = page.locator('#about');
+    await expect(about.getByRole('heading', { level: 2 })).toBeVisible();
+    await expect(about).toContainText('3+ years in test automation');
+    await expect(about).toContainText('India (IST, UTC+5:30)');
+    await expect(about).toContainText('RestSharp');
+  });
+
+  test('no outdated claims remain', async ({ page }) => {
+    await page.goto('/');
+    const html = await page.content();
+    for (const stale of ['REST Assured', '2.5 years', '3 years of experience']) expect(html).not.toContain(stale);
   });
 
   test('points to this site\'s own tests and CI', async ({ page }) => {

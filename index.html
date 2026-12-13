@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Greenbar Quality Engineering | Freelance SDET &amp; Test Automation</title>
-<meta name="description" content="Freelance SDET and test automation engineering: Playwright and Selenium frameworks, API testing with Playwright, Postman and REST Assured, Apache JMeter performance testing, CI/CD quality gates, with AI built into the testing workflow. 3 years of experience, working remotely. Free 30-minute test audit call.">
+<meta name="description" content="Freelance SDET and test automation engineering: Playwright and Selenium frameworks, API testing with Playwright, Postman and RestSharp, Apache JMeter performance testing, CI/CD quality gates, with AI built into the testing workflow. 3+ years of experience, working remotely. Free 30-minute test audit call.">
 <!-- __SITE_URL__ is replaced with the deployed address by CI (see .github/workflows/ci.yml). Search and social crawlers need absolute URLs. -->
 <link rel="canonical" href="__SITE_URL__/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Greenbar Quality Engineering">
 <meta property="og:title" content="Releases you can ship on a green bar, not a gut feeling">
-<meta property="og:description" content="Freelance SDET: automation frameworks, API testing, performance testing, CI quality gates and AI-assisted test engineering. 3 years of experience, fully remote.">
+<meta property="og:description" content="Freelance SDET: automation frameworks, API testing, performance testing, CI quality gates and AI-assisted test engineering. 3+ years of experience, fully remote.">
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -31,13 +31,13 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Greenbar Quality Engineering",
-  "description": "Freelance SDET and test automation engineering: Playwright and Selenium frameworks, API testing, Apache JMeter performance testing, CI/CD quality gates and AI-assisted test engineering. 3 years of experience, working fully remotely.",
+  "description": "Freelance SDET and test automation engineering: Playwright and Selenium frameworks, API testing, Apache JMeter performance testing, CI/CD quality gates and AI-assisted test engineering. 3+ years of experience, working fully remotely.",
   "url": "__SITE_URL__/",
   "image": "__SITE_URL__/assets/og-image.png",
   "sameAs": ["https://github.com/vipparla2002"],
   "areaServed": "Worldwide",
   "serviceType": "Software test automation",
-  "knowsAbout": ["Playwright", "Selenium", "Postman", "REST Assured", "Apache JMeter", "TypeScript", "Python", "C#", ".NET", "Node.js", "GitHub Actions", "Azure DevOps", "Azure Test Plans", "Allure", "ExtentReports", "Jira", "Claude", "GitHub Copilot", "Model Context Protocol", "Ollama"],
+  "knowsAbout": ["Playwright", "Selenium", "Postman", "RestSharp", "Apache JMeter", "TypeScript", "Python", "C#", ".NET", "Node.js", "GitHub Actions", "Azure DevOps", "Azure Test Plans", "Allure", "ExtentReports", "Jira", "Claude", "GitHub Copilot", "Model Context Protocol", "Ollama"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Engagements",
@@ -175,6 +175,14 @@ nav.links a:hover { color: var(--ink); }
 .facts div { display: grid; gap: 0.1rem; }
 .facts dt { font: 700 1.55rem/1.1 var(--display); color: var(--ink); }
 .facts dd { margin: 0; font-size: 0.85rem; color: var(--muted); }
+/* About */
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: start; }
+.about .story { display: grid; gap: 0.9rem; max-width: 42rem; }
+.about .story p { color: var(--muted); }
+.about dl { display: grid; gap: 0.9rem; margin: 0; padding: 1.4rem 1.5rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.about dt { font: 600 0.78rem var(--mono); color: var(--pass); }
+.about dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
 .roles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
 .roles li { font: 500 0.8rem var(--mono); padding: 0.25rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; padding-block: 3rem; } }
@@ -350,6 +358,7 @@ section.privacy { padding-block: 3rem; }
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#engagements">Engagements</a>
       <a href="#tools">Toolbelt</a>
       <a href="#faq">FAQ</a>
@@ -370,9 +379,8 @@ section.privacy { padding-block: 3rem; }
           <a class="btn ghost" href="#services">See services</a>
         </div>
         <dl class="facts">
-          <div><dt>3 years</dt><dd>in test automation</dd></div>
-          <div><dt>2.5 years</dt><dd>working fully remote</dd></div>
-          <div><dt>2 stacks</dt><dd>.NET and TypeScript</dd></div>
+          <div><dt>3+ years</dt><dd>in test automation</dd></div>
+          <div><dt>3 languages</dt><dd>C#, Python, TypeScript/JS</dd></div>
         </dl>
         <ul class="roles" aria-label="Roles I fill">
           <li>SDET</li><li>Automation Engineer</li><li>Performance Tester</li><li>API Test Engineer</li><li>AI-assisted QA</li>
@@ -421,7 +429,7 @@ section.privacy { padding-block: 3rem; }
           <h3>API testing</h3>
           <p>Fast, reliable checks at the service layer, where most bugs are cheapest to catch.</p>
           <ul><li>REST API suites, run from the command line</li><li>Response schema validation</li><li>Auth, error and negative-path coverage</li></ul>
-          <span class="stack">Playwright · Postman CLI · REST Assured</span>
+          <span class="stack">Playwright · Postman CLI · RestSharp</span>
         </article>
         <article class="suite">
           <span class="tag">pipeline</span>
@@ -539,6 +547,30 @@ section.privacy { padding-block: 3rem; }
     </div>
   </section>
 
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>One SDET, from the first test to the pipeline.</h2>
+        </div>
+      </div>
+      <div class="about">
+        <div class="story">
+          <p>I am a freelance SDET with 3+ years in test automation. I build UI suites in Selenium with C# and in Playwright with Python, JavaScript and TypeScript, API tests with RestSharp, Playwright and Postman CLI, and load tests in Apache JMeter.</p>
+          <p>I run them in pipelines on GitHub Actions and Azure DevOps, including scheduled and cron-driven jobs, so the results reach the team without anyone having to ask.</p>
+          <p>I also build the AI side of testing: MCP servers, skills, agents and scheduled tasks on both Claude and GitHub Copilot, used in day-to-day test work.</p>
+        </div>
+        <dl>
+          <div><dt>Based in</dt><dd>India (IST, UTC+5:30). Overlaps with UK/EU working hours and US mornings.</dd></div>
+          <div><dt>Experience</dt><dd>3+ years in test automation</dd></div>
+          <div><dt>Languages</dt><dd>C#, Python, TypeScript, JavaScript</dd></div>
+          <div><dt>Pipelines</dt><dd>GitHub Actions, Azure DevOps</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="engagements">
     <div class="wrap">
       <div class="section-head">
@@ -546,7 +578,7 @@ section.privacy { padding-block: 3rem; }
           <span class="eyebrow">Engagements</span>
           <h2>Pick the shape that fits your team.</h2>
         </div>
-        <p>Every engagement is scoped after a free 30-minute call and run remotely, the way I have worked for the last 2.5 years: your chat, tracker and repos, async updates, and agreed overlap hours. Fixed-price for audits and builds; monthly for embedded work.</p>
+        <p>Every engagement is scoped after a free 30-minute call and run remotely: your chat, tracker and repos, async updates, and agreed overlap hours. Fixed-price for audits and builds; monthly for embedded work.</p>
       </div>
 
       <div class="starter">
@@ -605,14 +637,14 @@ section.privacy { padding-block: 3rem; }
         <p>These are the tools I have shipped with, not a limit. Your stack is not listed? Not a blocker: page objects, fixtures, API checks and CI gates work the same in any framework, and AI-assisted engineering gets me productive in a new one within days.</p>
       </div>
       <div class="tools">
-        <div><h3>UI automation</h3><div class="chips"><span>Playwright</span><span>Selenium</span></div></div>
-        <div><h3>API</h3><div class="chips"><span>Playwright</span><span>Postman CLI</span><span>REST Assured</span><span>curl</span></div></div>
+        <div><h3>UI automation</h3><div class="chips"><span>Playwright</span><span>Selenium (C#)</span></div></div>
+        <div><h3>API</h3><div class="chips"><span>Playwright</span><span>Postman CLI</span><span>RestSharp</span><span>curl</span></div></div>
         <div><h3>Performance</h3><div class="chips"><span>Apache JMeter</span></div></div>
         <div><h3>Languages and runtimes</h3><div class="chips"><span>TypeScript</span><span>Python</span><span>C#</span><span>.NET</span><span>Node.js</span></div></div>
-        <div><h3>CI/CD</h3><div class="chips"><span>GitHub Actions</span><span>Azure DevOps</span></div></div>
+        <div><h3>CI/CD</h3><div class="chips"><span>GitHub Actions</span><span>Azure DevOps</span><span>Cron jobs</span></div></div>
         <div><h3>Reporting</h3><div class="chips"><span>Allure</span><span>ExtentReports</span><span>Playwright HTML Reporter</span></div></div>
         <div><h3>Test management</h3><div class="chips"><span>Azure Test Plans</span><span>Jira</span><span>Confluence</span></div></div>
-        <div><h3>AI engineering</h3><div class="chips"><span>Claude</span><span>Claude Artifacts</span><span>GitHub Copilot</span><span>MCP servers</span><span>Agents and skills</span><span>Ollama</span></div></div>
+        <div><h3>AI engineering</h3><div class="chips"><span>Claude</span><span>Claude Artifacts</span><span>GitHub Copilot</span><span>MCP servers</span><span>Agents and skills</span><span>Scheduled tasks</span><span>Ollama</span></div></div>
       </div>
     </div>
   </section>
@@ -629,11 +661,11 @@ section.privacy { padding-block: 3rem; }
       <div class="faq">
         <details>
           <summary>How does remote work run day to day?</summary>
-          <p>The way I have worked for the last 2.5 years: in your chat (Slack or Teams), your tracker (Jira or Azure Boards) and your repositories. You get short written updates, and we agree a few overlap hours each day for calls and reviews.</p>
+          <p>In your chat (Slack or Teams), your tracker (Jira or Azure Boards) and your repositories. You get short written updates, and we agree a few overlap hours each day for calls and reviews.</p>
         </details>
         <details>
           <summary>Which time zones do you work with?</summary>
-          <p>We fix the overlap hours on the first call. Most teams get three to four hours of shared working time each day, and the rest runs async.</p>
+          <p>I am based in India (IST, UTC+5:30). We fix the overlap hours on the first call. Most teams get three to four hours of shared working time each day, and the rest runs async.</p>
         </details>
         <details>
           <summary>Our stack is not on your toolbelt. Is that a problem?</summary>
