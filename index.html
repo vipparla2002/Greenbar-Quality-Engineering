@@ -334,6 +334,11 @@ footer .mono { font-family: var(--mono); }
 footer .elsewhere { display: flex; gap: 1.2rem; }
 footer .elsewhere a { padding-block: 0.2rem; }
 .fine { font-size: 0.85rem; color: var(--muted); }
+/* "Prefer email?" under the contact form */
+.direct { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+.direct a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.linklike { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.btn.small { padding: 0.3rem 0.75rem; font-size: 0.82rem; }
 section.privacy { padding-block: 3rem; }
 .privacy h2 { font-size: 1.4rem; margin-bottom: 0.8rem; }
 .privacy p { max-width: 46rem; color: var(--muted); margin-bottom: 0.6rem; }
@@ -718,6 +723,13 @@ section.privacy { padding-block: 3rem; }
         <button class="btn primary" type="submit" id="submitBrief" style="justify-self:start">Email my request</button>
         <div class="result" id="result" role="status" aria-live="polite" hidden></div>
         <p class="fine">Opens your email app with the request written out, ready to send. Your details are only used to reply. <a href="#privacy">Privacy</a></p>
+        <!-- The address is added by assets/main.js on request, so it is never in the page source for scrapers. -->
+        <div class="direct">
+          <span>Prefer email?</span>
+          <button class="linklike" type="button" id="showEmail" aria-expanded="false" aria-controls="directEmail">Show my email address</button>
+          <span id="directEmail" hidden></span>
+          <span id="copyStatus" aria-live="polite"></span>
+        </div>
       </form>
     </div>
   </section>

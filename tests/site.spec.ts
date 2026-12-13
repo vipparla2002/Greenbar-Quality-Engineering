@@ -295,10 +295,47 @@ test.describe('contact brief', () => {
     await expect(describe).toBeHidden();
   });
 
-  test('keeps the contact address off the page until a request is prepared', async ({ page }) => {
+  test('keeps the contact address off the page until it is asked for', async ({ page }) => {
     await page.goto('/');
     expect(await page.content()).not.toContain('@gmail.com');
     await expect(page.locator('#privacyMail')).toBeVisible();
+  });
+
+  test('"Prefer email?" reveals the address with a mailto link and a copy button', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { copied: string[] };
+      w.copied = [];
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: (text: string) => { w.copied.push(text); return Promise.resolve(); } },
+      });
+    });
+    await page.goto('/#contact');
+    const show = page.getByRole('button', { name: 'Show my email address' });
+    await expect(show).toHaveAttribute('aria-expanded', 'false');
+    expect(await page.content()).not.toContain('@gmail.com');
+
+    await show.click();
+    const link = page.getByRole('link', { name: 'vipparla2002@gmail.com' });
+    await expect(link).toBeVisible();
+    await expect(link).toBeFocused();
+    await expect(link).toHaveAttribute('href', 'mailto:vipparla2002@gmail.com');
+    await expect(show).toBeHidden();
+
+    await page.getByRole('button', { name: 'Copy email address' }).click();
+    await expect(page.locator('#copyStatus')).toHaveText('Copied.');
+    expect(await page.evaluate(() => (window as unknown as { copied: string[] }).copied)).toEqual(['vipparla2002@gmail.com']);
+  });
+
+  test('says how to copy the address when the clipboard is refused', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: () => Promise.reject(new Error('denied')) },
+      });
+    });
+    await page.goto('/#contact');
+    await page.getByRole('button', { name: 'Show my email address' }).click();
+    await page.getByRole('button', { name: 'Copy email address' }).click();
+    await expect(page.locator('#copyStatus')).toHaveText('Could not copy. Select the address to copy it.');
   });
 
   test('sends to the form endpoint when one is configured', async ({ page }) => {
@@ -340,8 +377,9 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     test(`no violations in ${scheme} mode`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/');
-      // Include both form result states in the scan.
+      // Include both form result states and the revealed email address in the scan.
       await page.getByRole('button', { name: 'Email my request' }).click();
+      await page.getByRole('button', { name: 'Show my email address' }).click();
       const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
       const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
       expect(summary).toEqual([]);
